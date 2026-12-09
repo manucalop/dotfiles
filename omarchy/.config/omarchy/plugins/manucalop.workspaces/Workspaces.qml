@@ -79,8 +79,7 @@ BarWidget {
   // them come workspaces that are only visiting: those of a monitor that is
   // unplugged, which had no room to join this one's.
   function workspaceIds() {
-    var base = root.block * root.slots
-    var ids = [base + 1, base + 2, base + 3, base + 4, base + 5]
+    var ids = []
     var guests = []
     var values = Hyprland.workspaces.values
 
