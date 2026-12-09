@@ -8,6 +8,7 @@ if [ -n "$ZSH_VERSION" ]; then
     eval "$(fzf --zsh)"
 fi
 
+unalias ff 2>/dev/null
 function ff() {
     local file
     file=$(fzf --height 40% --reverse --preview 'bat -n --color=always --line-range :500 {}')

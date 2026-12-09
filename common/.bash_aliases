@@ -20,9 +20,9 @@ alias lf='find . -maxdepth 1 -type f'
 
 # Key bindings
 bind '"\C-g":"git status .\C-m"'
-bind '"\C-o":"ranger_cd\C-m"'
-bind '"\C-u":"poetry shell\C-m"'
+bind '"\C-o":"yazi_cd\C-m"'
 bind '"\C-f":"ff \C-m"'
+bind '"\C-e":"show_info\C-m"'
 
 # Use keypro us if available
 if command -v keypro &> /dev/null
