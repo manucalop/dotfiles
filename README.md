@@ -15,7 +15,7 @@ Conflicting files are moved to `~/.dotfiles-backup/<timestamp>/` first.
 |---|---|---|
 | `common/` | all | bash libs, nvim, tmux, git, mise, Claude Code, agents |
 | `macos/` | macOS | zsh, aerospace, borders, karabiner, wezterm, ghostty, brew-only libs |
-| `omarchy/` | Omarchy | only files changed from Omarchy defaults (hypr, shell) |
+| `omarchy/` | Omarchy | every config Omarchy ships into `~/.config` |
 | `legacy/` | never | old X11/i3/Debian setup, kept for reference |
 | `packages/` | — | `Brewfile` (macOS), `arch.txt` (Omarchy) |
 
@@ -24,5 +24,7 @@ Language toolchains (go, bun, pnpm) come from `common/.config/mise/config.toml`.
 ## Omarchy notes
 
 - `~/.bashrc` stays Omarchy's; sync appends a line sourcing `~/.bash_aliases`.
-- Track an Omarchy config here only once you change it from the default.
-- `omarchy refresh` and updates may rewrite stowed files; check `git status`.
+- Sync adopts any untracked config Omarchy ships (including new ones after updates).
+- Not adopted: `*.bak.*`, `*.sample`, locks, fcitx5 and Chromium profile (apps rewrite them atomically, which breaks symlinks).
+- `~/.tmux.conf` (common) shadows Omarchy's `~/.config/tmux/tmux.conf`.
+- `omarchy refresh` writes through the symlinks; review changes with `git diff`.

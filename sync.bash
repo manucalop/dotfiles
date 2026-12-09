@@ -71,10 +71,27 @@ function hook_bashrc {
     grep -qxF "$line" "$HOME/.bashrc" || printf '\n%s\n' "$line" >>"$HOME/.bashrc"
 }
 
+function adopt_omarchy_configs {
+    local shipped="${OMARCHY_PATH:-/usr/share/omarchy}/config" rel dest
+    local -a roots
+    mapfile -t roots < <(ls -A "$shipped")
+    while IFS= read -r -d '' rel; do
+        case "$rel" in
+            *.bak.* | *.sample | *.lock | fcitx5/* | chromium/Default/* | */com.anthropic.*) continue ;;
+        esac
+        dest="$DOTFILES_DIR/omarchy/.config/$rel"
+        [[ -e "$dest" ]] && continue
+        echo "Adopting ~/.config/$rel"
+        mkdir -p "$(dirname "$dest")"
+        cp -p "$HOME/.config/$rel" "$dest"
+    done < <(cd "$HOME/.config" && find "${roots[@]}" -type f -print0 2>/dev/null)
+}
+
 function setup_omarchy {
     mapfile -t packages < <(grep -vE '^\s*(#|$)' "$DOTFILES_DIR/packages/arch.txt")
     omarchy pkg add "${packages[@]}"
     omarchy pkg present github-cli || omarchy-pkg-add-curated github-cli
+    adopt_omarchy_configs
     link_dotfiles common omarchy
     hook_bashrc
     rustup default stable
