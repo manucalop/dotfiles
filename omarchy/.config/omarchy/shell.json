@@ -51,6 +51,9 @@
       "left": [
         {
           "id": "manucalop.workspaces"
+        },
+        {
+          "id": "manucalop.active-window"
         }
       ],
       "right": [
@@ -94,16 +97,9 @@
     "position": "top"
   },
   "dock": {
-    "background": "auto",
+    "background": "none",
     "pinned": [
-      "folio",
-      "omarchy-browser",
-      "omarchy-terminal",
-      "omarchy-agent",
-      "omacalc",
-      "omawrite",
-      "cliamp",
-      "Game Vibes"
+      "folio"
     ],
     "position": "bottom"
   },
