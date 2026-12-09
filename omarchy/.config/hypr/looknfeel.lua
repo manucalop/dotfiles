@@ -53,3 +53,8 @@
 --     column_width = 0.97,
 --   },
 -- })
+
+hl.config({
+  general = { gaps_in = 0, gaps_out = 0 },
+  binds = { workspace_back_and_forth = true },
+})

@@ -26,3 +26,25 @@
 -- Logitech MX Keys examples:
 -- o.bind("SUPER + H", nil, "voxtype record toggle")
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
+
+-- AeroSpace-style tiling (mod = Left Alt via altwin:swap_lalt_lwin in input.lua).
+o.rebind("SUPER + H", "Focus on left window", hl.dsp.focus({ direction = "l" }))
+o.rebind("SUPER + J", "Focus on below window", hl.dsp.focus({ direction = "d" }))
+o.rebind("SUPER + K", "Focus on above window", hl.dsp.focus({ direction = "u" }))
+o.rebind("SUPER + L", "Focus on right window", hl.dsp.focus({ direction = "r" }))
+o.rebind("SUPER + SHIFT + H", "Swap window to the left", hl.dsp.window.swap({ direction = "l" }))
+o.rebind("SUPER + SHIFT + J", "Swap window down", hl.dsp.window.swap({ direction = "d" }))
+o.rebind("SUPER + SHIFT + K", "Swap window up", hl.dsp.window.swap({ direction = "u" }))
+o.rebind("SUPER + SHIFT + L", "Swap window to the right", hl.dsp.window.swap({ direction = "r" }))
+
+o.rebind("SUPER + E", "Toggle window split", hl.dsp.layout("togglesplit"))
+o.rebind("SUPER + F1", "Keybindings", { menu = "learn.keybindings" })
+o.rebind("SUPER + R", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
+
+o.rebind("SUPER + N", "Next workspace", hl.dsp.focus({ workspace = "m+1" }))
+o.rebind("SUPER + P", "Previous workspace", hl.dsp.focus({ workspace = "m-1" }))
+o.rebind("SUPER + SHIFT + N", "Move window to next workspace", hl.dsp.window.move({ workspace = "m+1" }))
+o.rebind("SUPER + SHIFT + P", "Move window to previous workspace", hl.dsp.window.move({ workspace = "m-1" }))
+
+o.rebind("SUPER + M", "Music workspace", hl.dsp.focus({ workspace = "name:Music" }))
+o.rebind("SUPER + SHIFT + M", "Minimize window to the dock", "omarchy-hyprland-window-minimize")
