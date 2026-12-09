@@ -87,12 +87,28 @@ function adopt_omarchy_configs {
     done < <(cd "$HOME/.config" && find "${roots[@]}" -type f -print0 2>/dev/null)
 }
 
+function install_system_files {
+    local src rel changed=0
+    while IFS= read -r -d '' src; do
+        rel="${src#"$DOTFILES_DIR/system/omarchy"}"
+        cmp -s "$src" "$rel" && continue
+        echo "Installing $rel"
+        sudo install -Dm644 "$src" "$rel"
+        changed=1
+    done < <(find "$DOTFILES_DIR/system/omarchy" -type f -print0)
+    systemctl is-enabled -q keyd || sudo systemctl enable --now keyd
+    if (( changed )); then
+        sudo keyd reload
+    fi
+}
+
 function setup_omarchy {
     mapfile -t packages < <(grep -vE '^\s*(#|$)' "$DOTFILES_DIR/packages/arch.txt")
     omarchy pkg add "${packages[@]}"
     omarchy pkg present github-cli || omarchy-pkg-add-curated github-cli
     adopt_omarchy_configs
     link_dotfiles common omarchy
+    install_system_files
     hook_bashrc
     rustup default stable
     mise install
