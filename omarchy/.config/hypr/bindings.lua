@@ -63,5 +63,5 @@ o.rebind("SUPER + P", "Previous workspace", step_workspace(-1))
 o.rebind("SUPER + SHIFT + N", "Move window to next workspace", step_workspace(1, true))
 o.rebind("SUPER + SHIFT + P", "Move window to previous workspace", step_workspace(-1, true))
 
-o.rebind("SUPER + M", "Music workspace", hl.dsp.focus({ workspace = "name:Music" }))
+o.rebind("SUPER + M", "Music workspace", o.workspaces.focus(10))
 o.rebind("SUPER + SHIFT + M", "Minimize window to the dock", "omarchy-hyprland-window-minimize")

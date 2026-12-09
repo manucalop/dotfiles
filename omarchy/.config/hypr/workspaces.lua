@@ -3,14 +3,11 @@
 local app_workspaces = {
   { "^chrome%-web%.whatsapp%.com__%-Default$", 1 },
   { "^google%-chrome$", 2 },
-  { "^chrome%-open%.spotify%.com__%-Default$", "Music" },
-  { "^[Ss]potify$", "Music" },
+  { "^chrome%-open%.spotify%.com__%-Default$", 10 },
+  { "^[Ss]potify$", 10 },
 }
 
 local function target(slot)
-  if type(slot) == "string" then
-    return "name:" .. slot
-  end
   local monitor = hl.get_active_monitor()
   return monitor and tostring(o.workspaces.workspace_id(monitor, slot))
 end
