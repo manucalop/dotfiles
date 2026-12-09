@@ -17,7 +17,7 @@ Conflicting files are moved to `~/.dotfiles-backup/<timestamp>/` first.
 | `macos/` | macOS | zsh, aerospace, borders, karabiner, wezterm, ghostty, brew-only libs |
 | `omarchy/` | Omarchy | every config Omarchy ships into `~/.config` |
 | `legacy/` | never | old X11/i3/Debian setup, kept for reference |
-| `system/omarchy/` | Omarchy (copied to `/`) | root-owned files, e.g. keyd: Caps = Esc on tap, Ctrl on hold; Left Alt ↔ Super |
+| `system/omarchy/` | Omarchy (copied to `/`) | root-owned files, e.g. keyd: Caps = Esc on tap, Ctrl on hold |
 | `packages/` | — | `Brewfile` (macOS), `arch.txt` (Omarchy) |
 
 Language toolchains (go, bun, pnpm) come from `common/.config/mise/config.toml`.
