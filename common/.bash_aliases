@@ -30,9 +30,6 @@ then
     keypro us
 fi
 
-#Custom terminal prompt
-# PS1=$(~/.bashrc.d/bin/custom_terminal_prompt)
-command -v starship >/dev/null || PS1=$(custom_terminal_prompt)
 
 # Launch tmux
 #[ -z "$TMUX"  ] && { tmux; }
