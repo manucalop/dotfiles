@@ -56,5 +56,5 @@
 
 hl.config({
   general = { gaps_in = 0, gaps_out = 0 },
-  binds = { workspace_back_and_forth = true },
+  binds = { workspace_back_and_forth = true, movefocus_cycles_groupfirst = true },
 })
