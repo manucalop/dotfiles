@@ -70,10 +70,11 @@
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
 -- hl.gesture({ fingers = 3, direction = "right", action = function() hl.dispatch(hl.dsp.focus({ direction = "r" })) end })
 
--- Natural (inverse) touchpad scrolling; Left Alt and Left Super swapped.
+-- Natural scrolling (mouse and touchpad); Left Alt and Left Super swapped.
 hl.config({
   input = {
     kb_options = "omarchy:shift_caps_compose,altwin:swap_lalt_lwin",
+    natural_scroll = true,
     touchpad = { natural_scroll = true },
   },
 })
