@@ -26,5 +26,5 @@ Language toolchains (go, bun, pnpm) come from `common/.config/mise/config.toml`.
 
 - `~/.bashrc` stays Omarchy's; sync appends a line sourcing `~/.bash_aliases`.
 - Track an Omarchy config only once you change it: move it into `omarchy/.config/` and rerun sync.
-- `~/.tmux.conf` (common) shadows Omarchy's `~/.config/tmux/tmux.conf`.
+- Omarchy's `~/.config/tmux/tmux.conf` ends by sourcing `~/.tmux.conf` (common), so yours wins.
 - `omarchy refresh` writes through the symlinks; review changes with `git diff`.
