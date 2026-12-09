@@ -41,10 +41,27 @@ o.rebind("SUPER + E", "Toggle window split", hl.dsp.layout("togglesplit"))
 o.rebind("SUPER + F1", "Keybindings", { menu = "learn.keybindings" })
 o.rebind("SUPER + R", "Cycle workspace layout", "omarchy-hyprland-workspace-layout-toggle")
 
-o.rebind("SUPER + N", "Next workspace", hl.dsp.focus({ workspace = "m+1" }))
-o.rebind("SUPER + P", "Previous workspace", hl.dsp.focus({ workspace = "m-1" }))
-o.rebind("SUPER + SHIFT + N", "Move window to next workspace", hl.dsp.window.move({ workspace = "m+1" }))
-o.rebind("SUPER + SHIFT + P", "Move window to previous workspace", hl.dsp.window.move({ workspace = "m-1" }))
+-- Step through this monitor's workspaces 1-10, empty ones included, wrapping around.
+local function step_workspace(delta, move)
+  return function()
+    local workspace = hl.get_active_workspace()
+    if not workspace or workspace.id < 1 then
+      return
+    end
+    local slots = o.workspaces.slots
+    local slot = (workspace.id - 1 + delta) % slots + 1
+    if move then
+      o.workspaces.move_window(slot)()
+    else
+      o.workspaces.focus(slot)()
+    end
+  end
+end
+
+o.rebind("SUPER + N", "Next workspace", step_workspace(1))
+o.rebind("SUPER + P", "Previous workspace", step_workspace(-1))
+o.rebind("SUPER + SHIFT + N", "Move window to next workspace", step_workspace(1, true))
+o.rebind("SUPER + SHIFT + P", "Move window to previous workspace", step_workspace(-1, true))
 
 o.rebind("SUPER + M", "Music workspace", hl.dsp.focus({ workspace = "name:Music" }))
 o.rebind("SUPER + SHIFT + M", "Minimize window to the dock", "omarchy-hyprland-window-minimize")
