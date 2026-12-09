@@ -1,11 +1,13 @@
 #!/usr/bin/bash
-path_file="$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc"
-completion_file="$(brew --prefix)/share/google-cloud-sdk/completion.zsh.inc"
+if command -v brew >/dev/null; then
+    path_file="$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc"
+    completion_file="$(brew --prefix)/share/google-cloud-sdk/completion.zsh.inc"
+fi
 
-if [ -f "$path_file" ]; then
+if [ -f "${path_file:-}" ]; then
     source "$path_file"
 fi
-if [ -f "$completion_file" ]; then
+if [ -f "${completion_file:-}" ]; then
     source "$completion_file"
 fi
 

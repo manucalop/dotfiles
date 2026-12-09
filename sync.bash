@@ -2,56 +2,91 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
-function install_homebrew {
-    if command -v brew &>/dev/null; then
-        return
+function detect_platform {
+    if [[ "$(uname)" == "Darwin" ]]; then
+        echo macos
+    elif [[ -d /usr/share/omarchy ]]; then
+        echo omarchy
+    else
+        echo "Unsupported platform" >&2
+        exit 1
     fi
-    echo "Installing Homebrew..."
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 }
 
-function install_stow {
-    if command -v stow &>/dev/null; then
-        return
-    fi
-    echo "Installing stow..."
-    brew install stow
+function backup_conflicts {
+    local pkg rel src target
+    for pkg in "$@"; do
+        while IFS= read -r -d '' src; do
+            rel="${src#"$DOTFILES_DIR/$pkg/"}"
+            [[ "$(basename "$rel")" == .gitignore ]] && continue
+            target="$HOME/$rel"
+            [[ -e "$target" || -L "$target" ]] || continue
+            [[ "$(readlink -f "$target")" == "$(readlink -f "$src")" ]] && continue
+            [[ -L "$target" && "$(readlink "$target")" == *dotfiles/* ]] && continue
+            echo "Backing up ~/$rel"
+            mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
+            mv "$target" "$BACKUP_DIR/$rel"
+        done < <(find "$DOTFILES_DIR/$pkg" \( -type f -o -type l \) -print0)
+    done
 }
 
-function install_omz {
-    if [[ -d "$HOME/.oh-my-zsh" ]]; then
-        return
-    fi
-    echo "Installing Oh My Zsh..."
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+function prune_old_links {
+    local link
+    while IFS= read -r -d '' link; do
+        [[ "$(readlink "$link")" == *dotfiles/home/* && ! -e "$link" ]] || continue
+        echo "Removing stale link $link"
+        rm "$link"
+    done < <(find "$HOME" -maxdepth 4 -type l -print0 2>/dev/null)
 }
 
 function link_dotfiles {
-    echo "Linking dotfiles..."
+    echo "Linking: $*"
     cd "$DOTFILES_DIR"
-    if [ -L "$HOME/.config" ]; then rm "$HOME/.config"; fi
-    mkdir -p "$HOME/.config" "$HOME/.claude"
-    stow --restow -t "$HOME" home
+    prune_old_links
+    backup_conflicts "$@"
+    stow --no-folding --restow -t "$HOME" "$@"
 }
 
-function trust_taps {
-    echo "Trusting third-party taps..."
-    brew trust felixkratz/formulae 2>/dev/null || true
-    brew trust libsql/sqld 2>/dev/null || true
-    brew trust mediosz/tap 2>/dev/null || true
-    brew trust nikitabobko/tap 2>/dev/null || true
-    brew trust oven-sh/bun 2>/dev/null || true
+function setup_macos {
+    if ! command -v brew &>/dev/null; then
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    fi
+    command -v stow &>/dev/null || brew install stow
+    if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
+        sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+    fi
+    link_dotfiles common macos
+    local tap
+    for tap in felixkratz/formulae libsql/sqld mediosz/tap nikitabobko/tap; do
+        brew trust "$tap" 2>/dev/null || true
+    done
+    brew bundle --file="$DOTFILES_DIR/packages/Brewfile"
+    mise install
 }
 
-function install_packages {
-    echo "Installing packages..."
-    brew bundle --file="$DOTFILES_DIR/Brewfile"
+function hook_bashrc {
+    local line='[ -f ~/.bash_aliases ] && . ~/.bash_aliases'
+    grep -qxF "$line" "$HOME/.bashrc" || printf '\n%s\n' "$line" >>"$HOME/.bashrc"
 }
 
-install_homebrew
-install_stow
-install_omz
-link_dotfiles
-trust_taps
-install_packages
+function setup_omarchy {
+    mapfile -t packages < <(grep -vE '^\s*(#|$)' "$DOTFILES_DIR/packages/arch.txt")
+    omarchy pkg add "${packages[@]}"
+    omarchy pkg present github-cli || omarchy-pkg-add-curated github-cli
+    link_dotfiles common omarchy
+    hook_bashrc
+    rustup default stable
+    mise install
+    uv tool install nox
+}
+
+case "$(detect_platform)" in
+    macos) setup_macos ;;
+    omarchy) setup_omarchy ;;
+esac
+
+if [[ -d "$BACKUP_DIR" ]]; then
+    echo "Replaced files saved in $BACKUP_DIR"
+fi

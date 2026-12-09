@@ -1,0 +1,9 @@
+stow
+ast-grep
+git-delta
+htop
+nmap
+tree
+wget
+yazi
+rustup

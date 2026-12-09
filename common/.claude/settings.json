@@ -32,7 +32,7 @@
   "disableClaudeAiConnectors": true,
   "statusLine": {
     "type": "command",
-    "command": "/Users/manucalop/.claude/statusline.sh"
+    "command": "~/.claude/statusline.sh"
   },
   "enabledPlugins": {
     "frontend-design@anthropic-plugin-directory": true,
@@ -48,5 +48,19 @@
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "teammateMode": "tmux",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=~/.claude/hooks/herdr-agent-state.sh; [ -f \"$f\" ] && bash \"$f\" session || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
 }

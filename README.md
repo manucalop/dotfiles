@@ -5,6 +5,24 @@ git clone https://github.com/manucalop/dotfiles.git ~/dotfiles
 bash ~/dotfiles/sync.bash
 ```
 
-`sync.bash` is idempotent; rerun it to sync.
+`sync.bash` is idempotent; rerun it to sync. It detects the platform, installs
+packages, and stows the matching packages into `~` (`stow --no-folding`).
+Conflicting files are moved to `~/.dotfiles-backup/<timestamp>/` first.
 
-Everything under `home/` (including `home/.claude/` Claude Code config) is stowed into `~`.
+## Layout
+
+| Dir | Stowed on | Contents |
+|---|---|---|
+| `common/` | all | bash libs, nvim, tmux, git, mise, Claude Code, agents |
+| `macos/` | macOS | zsh, aerospace, borders, karabiner, wezterm, ghostty, brew-only libs |
+| `omarchy/` | Omarchy | only files changed from Omarchy defaults (hypr, shell) |
+| `legacy/` | never | old X11/i3/Debian setup, kept for reference |
+| `packages/` | — | `Brewfile` (macOS), `arch.txt` (Omarchy) |
+
+Language toolchains (go, bun, pnpm) come from `common/.config/mise/config.toml`.
+
+## Omarchy notes
+
+- `~/.bashrc` stays Omarchy's; sync appends a line sourcing `~/.bash_aliases`.
+- Track an Omarchy config here only once you change it from the default.
+- `omarchy refresh` and updates may rewrite stowed files; check `git status`.
