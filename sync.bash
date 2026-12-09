@@ -35,7 +35,7 @@ function backup_conflicts {
 function prune_old_links {
     local link
     while IFS= read -r -d '' link; do
-        [[ "$(readlink "$link")" == *dotfiles/home/* && ! -e "$link" ]] || continue
+        [[ "$(readlink "$link")" == *dotfiles/* && ! -e "$link" ]] || continue
         echo "Removing stale link $link"
         rm "$link"
     done < <(find "$HOME" -maxdepth 4 -type l -print0 2>/dev/null)
