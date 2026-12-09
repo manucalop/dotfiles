@@ -81,7 +81,7 @@ function install_system_files {
         changed=1
     done < <(find "$DOTFILES_DIR/system/omarchy" -type f -print0)
     systemctl is-enabled -q keyd || sudo systemctl enable --now keyd
-    if (( changed )); then
+    if ((changed)); then
         sudo keyd reload
     fi
 }
