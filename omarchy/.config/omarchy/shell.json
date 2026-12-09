@@ -17,29 +17,37 @@
       ],
       "centerEnd": [
         {
+          "id": "omarchy.elsewhen",
           "cities": [
             {
-              "name": "Paris",
-              "zone": "Europe/Paris"
+              "name": "Málaga",
+              "zone": "Europe/Madrid",
+              "lat": 36.72016,
+              "lon": -4.42034,
+              "region": "Andalusia, ES"
             },
             {
-              "name": "Dubai",
-              "zone": "Asia/Dubai"
+              "name": "Beijing",
+              "zone": "Asia/Shanghai",
+              "lat": 39.9075,
+              "lon": 116.39723,
+              "region": "Beijing Municipality, CN"
             },
             {
-              "name": "Tokyo",
-              "zone": "Asia/Tokyo"
+              "name": "San Francisco",
+              "zone": "America/Los_Angeles",
+              "lat": 37.77493,
+              "lon": -122.41942,
+              "region": "California, US"
             },
             {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
-            },
-            {
-              "name": "New York",
-              "zone": "America/New_York"
+              "name": "Hanoi",
+              "zone": "Asia/Bangkok",
+              "lat": 21.0245,
+              "lon": 105.84117,
+              "region": "VN"
             }
-          ],
-          "id": "omarchy.elsewhen"
+          ]
         },
         {
           "id": "omarchy.weather"
