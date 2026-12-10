@@ -94,3 +94,16 @@ local function toggle_stack()
 end
 
 o.rebind("SUPER + S", "Toggle stacking all windows", toggle_stack)
+
+if o.dictation_installed() then
+  local hold = { ignore_mods = true }
+  local keys = { "ALT + Alt_R" }
+  if require("default.hypr.keyboard").altgr() then
+    hold.long_press, hold.non_consuming = true, true
+    table.insert(keys, "ISO_Level3_Shift")
+  end
+  for _, key in ipairs(keys) do
+    hl.unbind(key)
+    o.bind_hold(key, "Start dictation (push-to-talk)", "dictate-send press", "Stop dictation (push-to-talk), send in terminals", "dictate-send release", hold)
+  end
+end

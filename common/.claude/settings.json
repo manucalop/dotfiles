@@ -61,6 +61,18 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/speak-reply",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
