@@ -20,7 +20,7 @@ Conflicting files are moved to `~/.dotfiles-backup/<timestamp>/` first.
 | `system/omarchy/` | Omarchy (copied to `/`) | root-owned files, e.g. keyd: Caps = Esc on tap, Ctrl on hold |
 | `packages/` | — | `Brewfile` (macOS), `arch.txt` (Omarchy) |
 
-Language toolchains (go, bun, pnpm) come from `common/.config/mise/config.toml`.
+Language toolchains (go, bun, pnpm, node) come from `common/.config/mise/config.toml`.
 
 ## Omarchy notes
 
