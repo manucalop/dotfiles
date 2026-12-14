@@ -16,7 +16,15 @@
       "Bash(terragrunt output:*)",
       "Bash(terragrunt show:*)",
       "Bash(terragrunt run --all plan:*)",
-      "Bash(terragrunt run --all validate:*)"
+      "Bash(terragrunt run --all validate:*)",
+      "Bash(mise exec -- atlas migrate hash:*)",
+      "Bash(atlas migrate hash:*)",
+      "Bash(mise exec -- atlas migrate diff:*)",
+      "Bash(atlas migrate diff:*)",
+      "Bash(atlas migrate lint:*)",
+      "Bash(atlas migrate validate:*)",
+      "Bash(make migrate-diff:*)",
+      "Bash(mise run migrations:*)"
     ],
     "deny": [
       "Read(//**/.env)",
@@ -28,27 +36,8 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "opus",
+  "model": "fable",
   "disableClaudeAiConnectors": true,
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh"
-  },
-  "enabledPlugins": {
-    "frontend-design@anthropic-plugin-directory": true,
-    "gitlab@anthropic-plugin-directory": true
-  },
-  "outputStyle": "Concise",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  },
-  "agent": "lead",
-  "skipWorkflowUsageWarning": true,
-  "theme": "dark",
-  "teammateMode": "tmux",
-  "agentPushNotifEnabled": true,
   "hooks": {
     "SessionStart": [
       {
@@ -68,11 +57,30 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/speak-reply",
-            "async": true,
-            "timeout": 10
+            "timeout": 10,
+            "async": true
           }
         ]
       }
     ]
-  }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
+  "enabledPlugins": {
+    "frontend-design@anthropic-plugin-directory": true,
+    "gitlab@anthropic-plugin-directory": true
+  },
+  "outputStyle": "Concise",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
+  "agent": "lead",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "teammateMode": "tmux",
+  "agentPushNotifEnabled": true
 }
