@@ -13,9 +13,9 @@ Conflicting files are moved to `~/.dotfiles-backup/<timestamp>/` first.
 
 | Dir | Stowed on | Contents |
 |---|---|---|
-| `common/` | all | bash libs, nvim, tmux, git, mise, wezterm, ghostty, Claude Code, agents |
+| `common/` | all | bash libs, nvim, tmux, git, mise, ghostty, Claude Code, agents |
 | `macos/` | macOS | zsh, aerospace, borders, karabiner, brew-only libs |
-| `omarchy/` | Omarchy | only Omarchy configs you changed (hypr, shell, foot, ghostty) |
+| `omarchy/` | Omarchy | only Omarchy configs you changed (hypr, shell, ghostty) |
 | `legacy/` | never | old X11/i3/Debian setup, kept for reference |
 | `system/omarchy/` | Omarchy (copied to `/`) | root-owned files, e.g. keyd: Caps = Esc on tap, Ctrl on hold |
 | `packages/` | — | `Brewfile` (macOS), `arch.txt` (Omarchy) |
