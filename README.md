@@ -13,7 +13,7 @@ Conflicting files are moved to `~/.dotfiles-backup/<timestamp>/` first.
 
 | Dir | Stowed on | Contents |
 |---|---|---|
-| `common/` | all | bash libs, nvim, tmux, git, mise, ghostty, Claude Code, agents |
+| `common/` | all | bash libs, nvim, tmux, git, mise, ghostty, wezterm (fallback), Claude Code, agents |
 | `macos/` | macOS | zsh, aerospace, borders, karabiner, brew-only libs |
 | `omarchy/` | Omarchy | only Omarchy configs you changed (hypr, shell, ghostty) |
 | `legacy/` | never | old X11/i3/Debian setup, kept for reference |
