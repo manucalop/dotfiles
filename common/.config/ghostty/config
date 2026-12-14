@@ -1,4 +1,5 @@
 theme = TokyoNight
+font-family = "JetBrainsMono Nerd Font"
 command = tmux new-session -A -s main
 window-decoration = none
 window-padding-x = 0
